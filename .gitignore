@@ -1,0 +1,8 @@
+.streamlit/secrets.toml
+.env
+data/raw/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
