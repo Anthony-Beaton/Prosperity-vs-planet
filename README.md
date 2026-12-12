@@ -1,8 +1,6 @@
 # Prosperity vs. Planet
 
-Author: YOUR NAME
-Live app: https://YOUR-APP.streamlit.app
-
+Author: Anthony Beaton
 ## What I built
 
 An app that shows whether countries can grow their economies and live longer while cutting CO2 emissions. It combines World Bank data with Our World in Data emissions data in a PostgreSQL database.
