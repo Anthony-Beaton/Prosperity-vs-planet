@@ -1,6 +1,7 @@
 # Prosperity vs. Planet
 
 Author: Anthony Beaton
+
 Live app: https://prosperity-vs-planet-fjztcjfyilth4rc7djiv8r.streamlit.app/
 ## What I built
 
