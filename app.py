@@ -121,11 +121,11 @@ def query(sql: str, params: tuple = ()) -> pd.DataFrame:
 def style(fig: go.Figure, height: int = 420) -> go.Figure:
     fig.update_layout(
         height=height,
-        margin=dict(l=10, r=10, t=40, b=10),
+        margin=dict(l=10, r=10, t=100, b=10),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font=dict(family="Inter, system-ui, -apple-system, Segoe UI, sans-serif", color=INK, size=13),
-        title=dict(font=dict(size=15, color=INK), x=0, xanchor="left"),
+        title=dict(font=dict(size=15, color=INK), x=0, xanchor="left", y=0.98, yref="container", yanchor="top"),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, title_text=""),
         hoverlabel=dict(bgcolor=SURFACE, bordercolor=GRID, font=dict(color=INK)),
     )
@@ -258,7 +258,8 @@ with tab_map:
                             showcountries=True, countrycolor=SURFACE, showland=True, landcolor="#EFEFEF",
                             bgcolor="rgba(0,0,0,0)", lataxis_range=[-58, 85])
             fig.update_layout(coloraxis_colorbar=dict(title="", thickness=10, len=0.6))
-            st.plotly_chart(style(fig, 460).update_layout(title=f"{metric_label}, {year}"))
+            st.plotly_chart(style(fig, 460).update_layout(title=f"{metric_label}, {year}"),
+                            config={"scrollZoom": False})
             st.caption(f"{len(shown)} countries with data. Grey = no data or filtered out.")
 
         with right:
@@ -384,7 +385,9 @@ with tab_country:
                       delta_color="inverse" if p["pct_vs_peak"] < -0.5 else "off")
         if not rank.empty:
             k = rank.iloc[0]
-            c4.metric(f"Decoupling {period[0]}–{period[1]}", k["category"],
+            short = {"Absolute decoupling": "Absolute", "Relative decoupling": "Relative",
+                     "Emissions outpaced growth": "Outpaced", "Economy shrank": "Shrank"}
+            c4.metric(f"Decoupling {period[0]}–{period[1]}", short.get(k["category"], k["category"]),
                       f"#{int(k['region_rank'])} in region", delta_color="off")
         else:
             c4.metric(f"Decoupling {period[0]}–{period[1]}", "No data")
